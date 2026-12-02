@@ -1,7 +1,7 @@
 # Noa · prompt del sistema (ElevenLabs Agents)
 
 Copiad el bloque de abajo en el campo **System prompt** del agente.
-Las herramientas están en `agent/tools.json` (7 herramientas, con la URL de Render).
+Las herramientas están en `app/agent/tools.json` (7 herramientas, con la URL de Render).
 - `{{nombre}}` es una variable dinámica: la pantalla de Javi la manda al empezar (`dynamicVariables: {nombre: "Javi"}`). Para probar desde el panel de ElevenLabs, poned "Javi" como valor de prueba.
 - `evaluar_compra`, `abrir_camara` y `responder_documento` son **herramientas de cliente** (Client tool, con "Wait for response"): las ejecuta la pantalla de Javi. Las demás son Webhook.
 Primer mensaje sugerido: «Hola, Javi. Soy Noa. ¿Qué quieres saber de tu dinero?»

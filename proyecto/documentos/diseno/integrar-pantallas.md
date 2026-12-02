@@ -13,7 +13,7 @@ Fecha: 8 de noviembre de 2026.
 Figma: https://www.figma.com/design/ZXcREoHSq2OEq8h1YKHJKQ
 (Las pantallas de reserva están en la página "Reserva" o en la fila de abajo, con nombre "R1" y "R2".)
 
-**Imágenes de cada pantalla:** `docs/diseno/pantallas/01-...png` a `11-...png`. Las de reserva están aparte en `docs/diseno/pantallas/reserva/` (no construir).
+**Imágenes de cada pantalla:** `proyecto/documentos/diseno/pantallas/01-...png` a `11-...png`. Las de reserva están aparte en `proyecto/documentos/diseno/pantallas/reserva/` (no construir).
 
 ## 2. Antes de empezar
 
@@ -174,15 +174,15 @@ Reglas de lectura fácil (obligatorias):
 
 ## 9. Pendiente (no lo inventes)
 
-- **Datos de ejemplo:** cambiar `backend/data/seed.json` según `docs/diseno/datos-ejemplo.md` (980 € al mes, 210 € para sus cosas).
+- **Datos de ejemplo:** cambiar `backend/data/seed.json` según `proyecto/documentos/diseno/datos-ejemplo.md` (980 € al mes, 210 € para sus cosas).
 - **Endpoint para leer documentos** (pantallas 5-7): todavía no existe. Lo definimos en el contrato de endpoints. Mientras, usa datos falsos fijos (la multa de 90 €).
 - Endpoints que ya existen y sirven: `GET /api/personas/{id}/presupuesto`, `GET .../metas`, `POST .../evaluar_compra`, `POST .../gastos`, `POST .../evaluar_riesgo`, `POST .../pausa`, `GET .../avisos`, `GET .../informe_anual/resumen`, `GET .../informe_anual`. Compruébalos en `backend/app/main.py`.
 
 ## 10. Prompt para pegar en Claude Code
 
 ```
-Lee docs/diseno/integrar-pantallas.md y docs/diseno/guion-demo.md, y mira las imágenes
-de docs/diseno/pantallas/ (01 a 11). Ignora la carpeta reserva/.
+Lee proyecto/documentos/diseno/integrar-pantallas.md y proyecto/documentos/diseno/guion-demo.md, y mira las imágenes
+de proyecto/documentos/diseno/pantallas/ (01 a 11). Ignora la carpeta reserva/.
 Quiero rehacer las pantallas de la demo de Willo en backend/app/static/
 (persona.html para Javi, apoyo.html para Ana, willo.css) siguiendo ese documento.
 

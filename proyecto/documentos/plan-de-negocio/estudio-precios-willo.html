@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Willo · Estudio de precios</title>
+<style>
+  @font-face { font-family: 'Figtree'; font-weight: 300 900; src: url('../../../web/node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Fraunces'; font-weight: 100 900; src: url('../../../web/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2') format('woff2'); }
+  @page { size: A4; margin: 17mm 17mm 18mm; }
+  :root { --fondo:#F5F7F0; --salvia:#D3DFC8; --salvia2:#E4EBDC; --salvia-media:#A3B18F; --verde:#3E5A34; --texto:#1E2A1B; --suave:#4A5745; --noche:#0E140D; --crema:#F4F5EF; --miel:#E9A23B; --coral:#E0735A; --cielo:#9CC3E0; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Figtree', Arial, sans-serif; color: var(--texto); font-size: 10pt; line-height: 1.45; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3, .num { font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
+  h2 { font-size: 19pt; color: var(--verde); margin: 0 0 6pt; line-height: 1.1; break-after: avoid; }
+  h3 { font-size: 12pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 14pt; }
+  li { margin-bottom: 3pt; }
+  .seccion { break-before: page; }
+  .eyebrow { font-size: 8.5pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--verde); margin-bottom: 4pt; }
+  .nota { font-size: 8.3pt; color: var(--suave); }
+  .fuente { font-size: 7.8pt; color: var(--suave); }
+
+  .portada { height: 258mm; background: var(--verde); color: var(--crema); border-radius: 14pt; padding: 24mm 20mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .portada h1 { font-size: 54pt; line-height: .95; margin: 0 0 10pt; }
+  .portada .lema { font-size: 16pt; font-family: 'Fraunces', Georgia, serif; color: var(--salvia); margin: 0 0 16pt; }
+  .portada p { font-size: 11.5pt; max-width: 125mm; }
+  .portada .pie { font-size: 10pt; color: var(--salvia); }
+  .portada .pie b { color: var(--crema); }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9pt; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9pt; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; }
+  .tarjeta { background: var(--salvia2); border-radius: 10pt; padding: 10pt 11pt; break-inside: avoid; }
+  .tarjeta.verde { background: var(--verde); color: var(--crema); }
+  .tarjeta.miel { background: var(--miel); color: var(--noche); }
+  .tarjeta.noche { background: var(--noche); color: var(--crema); }
+  .tarjeta p:last-child { margin-bottom: 0; }
+  .tarjeta .et { font-size: 7.5pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .8; margin-bottom: 3pt; }
+  .num { font-size: 21pt; line-height: 1; margin-bottom: 4pt; white-space: nowrap; }
+  .destacado { background: var(--fondo); border-left: 4pt solid var(--verde); padding: 8pt 12pt; border-radius: 0 8pt 8pt 0; margin: 8pt 0 10pt; }
+  .aviso { background: #FBEEDC; border-left: 4pt solid var(--miel); padding: 8pt 12pt; border-radius: 0 8pt 8pt 0; margin: 8pt 0 10pt; }
+
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 9pt; break-inside: avoid; }
+  th, td { text-align: left; padding: 4.5pt 6pt; border-bottom: 1px solid var(--salvia); vertical-align: top; }
+  th { font-weight: 700; background: var(--salvia2); }
+  td.r, th.r { text-align: right; white-space: nowrap; }
+  tr.total td { font-weight: 700; border-top: 2px solid var(--verde); }
+  tr.marca td { background: #EEF3E8; font-weight: 700; }
+
+  /* Rango de precios */
+  .rango { margin: 12pt 0 4pt; }
+  .fila-r { display: grid; grid-template-columns: 30mm 1fr 30mm; align-items: center; gap: 8pt; margin: 7pt 0; }
+  .fila-r .lab { font-size: 8.5pt; font-weight: 700; }
+  .fila-r .val { font-size: 8pt; color: var(--suave); line-height: 1.25; }
+  .pista { position: relative; height: 13pt; background: var(--fondo); border-radius: 6pt; }
+  .pista .b { position: absolute; top: 0; bottom: 0; border-radius: 6pt; }
+  .pista .punto { width: 7pt; height: 7pt; top: 3pt; margin-left: -3.5pt; background: #fff; border-radius: 50%; }
+  .pista i { position: absolute; top: -4pt; bottom: -4pt; width: 2.2pt; margin-left: -1.1pt; background: var(--coral); }
+  .escala-r { background: none; height: 10pt; font-size: 7.5pt; color: var(--suave); }
+  .escala-r span { position: absolute; transform: translateX(-50%); }
+  /* Banda antigua */
+  .banda { position: relative; height: 112pt; margin: 10pt 0 6pt; }
+  .eje { position: absolute; left: 0; right: 0; top: 52pt; height: 6pt; border-radius: 3pt; background: var(--salvia); }
+  .tramo { position: absolute; height: 14pt; border-radius: 4pt; font-size: 7.5pt; font-weight: 700; display: flex; align-items: center; padding-left: 4pt; white-space: nowrap; }
+  .marca-precio { position: absolute; top: 30pt; width: 2.5pt; height: 50pt; background: var(--coral); }
+  .marca-precio span { position: absolute; top: -14pt; left: -22pt; width: 60pt; font-size: 8.5pt; font-weight: 800; color: var(--coral); }
+  .escala { position: absolute; top: 86pt; left: 0; right: 0; font-size: 7.5pt; color: var(--suave); }
+  .escala span { position: absolute; transform: translateX(-50%); }
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <div>
+    <p class="eyebrow" style="color:var(--salvia)">Estudio de precios · Diciembre de 2026</p>
+    <h1>Willo</h1>
+    <p class="lema">Cuánto debe pagar un banco por Willo, y por qué.</p>
+    <p>Análisis del precio de la licencia de marca blanca a partir de tres referencias: lo que nos cuesta servir a cada usuario, lo que el banco ahorra con él y lo que cobra el mercado por productos parecidos.</p>
+  </div>
+  <div class="pie">
+    <p><b>Equipo:</b> Inés, Jiawen y Shengyu Nolan</p>
+    <p><b>Modelo de cálculo:</b> modelo_precios.py (todas las cifras del documento salen de él)</p>
+    <p>Supuestos marcados como tales. Precios sin IVA. Tipo de cambio: 1 $ = 0,89&nbsp;€.</p>
+  </div>
+</section>
+
+<!-- 1. Resumen -->
+<section class="seccion">
+  <p class="eyebrow">1 · Resumen</p>
+  <h2>Precio propuesto</h2>
+  <table>
+    <tr><th>Concepto</th><th class="r">Precio</th><th>Qué incluye</th></tr>
+    <tr><td><b>Piloto</b> (3 meses)</td><td class="r">15.000&nbsp;€</td><td>Integración básica, hasta 1.000 usuarios y medición de resultados. Se descuenta de la implantación si el banco continúa.</td></tr>
+    <tr><td><b>Implantación</b> (pago único)</td><td class="r">25.000&nbsp;€</td><td>Integración en la app, marca del banco y formación de oficinas.</td></tr>
+    <tr><td><b>Cuota de plataforma</b></td><td class="r">2.000&nbsp;€/mes</td><td>Soporte, mantenimiento, seguridad y auditorías.</td></tr>
+    <tr class="marca"><td><b>Por usuario activo</b> (hasta 25.000)</td><td class="r">2,20&nbsp;€/mes</td><td>15 minutos de voz incluidos por usuario.</td></tr>
+    <tr><td>De 25.001 a 100.000 usuarios</td><td class="r">1,95&nbsp;€/mes</td><td rowspan="2">Descuento por volumen: el coste de voz baja con el volumen contratado.</td></tr>
+    <tr><td>Más de 100.000 usuarios</td><td class="r">1,70&nbsp;€/mes</td></tr>
+    <tr><td>Minuto de voz adicional</td><td class="r">0,12&nbsp;€</td><td>Solo por encima de los 15 minutos incluidos.</td></tr>
+  </table>
+
+  <div class="grid3">
+    <div class="tarjeta"><p class="et">Suelo · coste</p><p class="num">1,04&nbsp;€</p><p>Coste de servir a un usuario activo al mes en el escenario base. El precio deja un margen del 53&nbsp;%.</p></div>
+    <div class="tarjeta verde"><p class="et">Techo · valor</p><p class="num">3,11&nbsp;€</p><p>Ahorro estimado para el banco por usuario al mes. El banco recupera 1,41&nbsp;€ por cada euro pagado.</p></div>
+    <div class="tarjeta"><p class="et">Mercado</p><p class="num">0,89–8,90&nbsp;€</p><p>Lo que costaría el mismo uso con asistentes de IA comerciales.</p></div>
+  </div>
+
+  <h3>Qué cambia respecto al precio anterior (15.000&nbsp;€ · 1.500&nbsp;€/mes · 2,40&nbsp;€)</h3>
+  <ul>
+    <li><b>Implantación de 15.000 a 25.000&nbsp;€:</b> 15.000&nbsp;€ no cubría el trabajo de integración, estimado en unos 21.600&nbsp;€.</li>
+    <li><b>Cuota de 1.500 a 2.000&nbsp;€/mes:</b> el coste fijo de atender a cada banco se estima en unos 1.760&nbsp;€ al mes.</li>
+    <li><b>Usuario de 2,40 a 2,20&nbsp;€ con tramos:</b> el ahorro estimado para el banco (3,11&nbsp;€) no justifica 2,40&nbsp;€ con margen suficiente para el banco, y los bancos grandes esperan descuento por volumen.</li>
+    <li><b>Minutos incluidos y minuto extra:</b> el coste depende de los minutos de voz. Sin límite, un uso intensivo (30 minutos) costaría 4,04&nbsp;€ por usuario, más que el precio.</li>
+    <li><b>Piloto nuevo:</b> reduce el riesgo para el primer banco y nos permite medir los supuestos clave antes de fijar el precio definitivo.</li>
+  </ul>
+  <div class="aviso"><b>Lo más incierto:</b> cuántas llamadas y visitas a oficina evita Willo. Es el 84&nbsp;% del valor estimado y no hay datos publicados para este caso. El piloto debe medirlo.</div>
+</section>
+
+<!-- 2. Método -->
+<section class="seccion">
+  <p class="eyebrow">2 · Método</p>
+  <h2>Tres referencias para un precio</h2>
+  <p>El precio por usuario se fija entre un <b>suelo</b> (lo que nos cuesta servirlo) y un <b>techo</b> (lo que el banco ahorra), y se contrasta con lo que cobra el mercado. Por encima del techo, el banco no tiene motivo económico para contratar. Por debajo del suelo, perdemos dinero con cada usuario.</p>
+
+  <div class="rango">
+    <div class="fila-r"><span class="lab">Coste de servir</span><div class="pista"><div class="b" style="left:4.4%; width:40.5%; background:var(--salvia-media)"></div><div class="b punto" style="left:11.6%"></div><i style="left:24.4%"></i></div><span class="val">0,40 – 4,04&nbsp;€<br><b>base 1,04&nbsp;€</b></span></div>
+    <div class="fila-r"><span class="lab">Valor para el banco</span><div class="pista"><div class="b" style="left:12.4%; width:56.7%; background:var(--verde)"></div><div class="b punto" style="left:34.6%"></div><i style="left:24.4%"></i></div><span class="val">1,12 – 6,22&nbsp;€<br><b>base 3,11&nbsp;€</b></span></div>
+    <div class="fila-r"><span class="lab">Referencias de mercado</span><div class="pista"><div class="b" style="left:9.9%; width:89%; background:var(--cielo)"></div><i style="left:24.4%"></i></div><span class="val">0,89 – 8,90&nbsp;€</span></div>
+    <div class="fila-r"><span class="lab"></span><div class="pista escala-r"><span style="left:0%">0&nbsp;€</span><span style="left:22.2%">2&nbsp;€</span><span style="left:44.4%">4&nbsp;€</span><span style="left:66.7%">6&nbsp;€</span><span style="left:88.9%">8&nbsp;€</span></div><span></span></div>
+  </div>
+  <p class="nota">Euros por usuario activo al mes. Cada barra va del escenario más bajo al más alto; el punto blanco marca el escenario base. <b style="color:var(--coral)">La línea roja es el precio propuesto: 2,20&nbsp;€.</b></p>
+
+  <h3>Qué es un usuario activo</h3>
+  <p>Un cliente que habla con Willo al menos una vez en el mes. Solo se factura quien lo usa: el banco no paga por los clientes que tienen la función activada y no la usan.</p>
+
+  <h3>Uso supuesto por usuario</h3>
+  <p>El 43&nbsp;% de los clientes abre la app de su banco a diario y otro 42&nbsp;% dos o tres veces por semana (GfK, 2025). Suponemos que un usuario activo de Willo habla con el asistente unas <b>5 veces al mes, 2,5 minutos cada vez: 12,5 minutos</b>. Es un uso moderado frente a la frecuencia de la app, porque la voz se usa para dudas, no para cada consulta del saldo.</p>
+
+  <h3>Por qué el banco paga y el usuario no</h3>
+  <ul>
+    <li>La obligación de accesibilidad es del banco (Ley 11/2023, aplicable desde el 28 de junio de 2025).</li>
+    <li>El ahorro en llamadas, oficinas y fraude es del banco.</li>
+    <li>Cobrar a una persona mayor o con discapacidad por entender su propio banco iría contra el objetivo del producto y contra el protocolo de inclusión financiera que la banca firmó en 2022.</li>
+  </ul>
+</section>
+
+<!-- 3. Coste -->
+<section class="seccion">
+  <p class="eyebrow">3 · Suelo</p>
+  <h2>Cuánto cuesta servir a un usuario</h2>
+  <p>El coste variable es casi todo voz. ElevenLabs cobra 0,08 $ por minuto de conversación en su plan Business, con descuentos en contratos de empresa. A eso se suma el modelo de lenguaje, de aproximadamente 0,01 $ por minuto. Los estudios publicados sitúan el coste total de un agente de voz entre 0,05 y 0,30 $ por minuto.</p>
+  <table>
+    <tr><th>Escenario</th><th class="r">$ por minuto</th><th class="r">€ por minuto</th><th class="r">Minutos al mes</th><th class="r">Otros</th><th class="r">Coste al mes</th></tr>
+    <tr><td>Bajo: tarifa de empresa, uso ligero</td><td class="r">0,05</td><td class="r">0,045</td><td class="r">8</td><td class="r">0,04&nbsp;€</td><td class="r">0,40&nbsp;€</td></tr>
+    <tr class="marca"><td>Base: ElevenLabs Business + LLM</td><td class="r">0,09</td><td class="r">0,080</td><td class="r">12,5</td><td class="r">0,04&nbsp;€</td><td class="r">1,04&nbsp;€</td></tr>
+    <tr><td>Alto: pila cara, uso intensivo</td><td class="r">0,15</td><td class="r">0,134</td><td class="r">30</td><td class="r">0,04&nbsp;€</td><td class="r">4,04&nbsp;€</td></tr>
+  </table>
+  <p class="nota">«Otros»: lectura de unos 2 documentos al mes con IA y alojamiento, unos 0,04&nbsp;€ por usuario.</p>
+
+  <h3>Conclusiones</h3>
+  <ul>
+    <li>El coste depende sobre todo de <b>los minutos por usuario</b>. Por eso el precio incluye 15 minutos y cobra el minuto adicional a 0,12&nbsp;€ (margen del 33&nbsp;% sobre el coste base).</li>
+    <li>Con 15 minutos, el coste base es de 1,24&nbsp;€. A 2,20&nbsp;€ seguimos teniendo un margen del 44&nbsp;% incluso si todos los usuarios agotan los minutos.</li>
+    <li>El precio de la voz baja cada año: ElevenLabs ha rebajado ya sus tarifas de agentes y ofrece descuentos por volumen. Esto justifica los tramos por volumen.</li>
+  </ul>
+
+  <h3>Coste fijo por banco</h3>
+  <table>
+    <tr><th>Concepto</th><th>Supuesto</th><th class="r">€ al mes</th></tr>
+    <tr><td>Soporte y mantenimiento</td><td>0,3 ingenieros a 4.200&nbsp;€ de coste empresa</td><td class="r">1.260</td></tr>
+    <tr><td>Seguridad y auditorías</td><td>Reparto de auditorías anuales y protección de datos</td><td class="r">300</td></tr>
+    <tr><td>Infraestructura dedicada</td><td>Entorno, monitorización y copias</td><td class="r">200</td></tr>
+    <tr class="total"><td>Total</td><td></td><td class="r">1.760</td></tr>
+  </table>
+  <p>La cuota de 2.000&nbsp;€ al mes cubre este coste con un margen pequeño. Su función es que un banco con pocos usuarios no nos haga perder dinero.</p>
+</section>
+
+<!-- 4. Valor -->
+<section class="seccion">
+  <p class="eyebrow">4 · Techo</p>
+  <h2>Cuánto ahorra el banco por usuario</h2>
+  <p>Estimamos tres fuentes de valor. Cada una se basa en un dato publicado y en un supuesto sobre el efecto de Willo, que es lo que hay que medir en el piloto.</p>
+
+  <h3>1. Consultas que no llegan a la oficina ni al teléfono</h3>
+  <p>Una interacción con un cajero o un agente telefónico cuesta unos 4 $; una interacción en el móvil, unos 0,10 $ (Bain). Cada consulta que Willo resuelve en la app ahorra unos <b>3,47&nbsp;€</b>. El ahorro desaparece si el asistente falla y el cliente acaba llamando igualmente (Backbase): el 61&nbsp;% de los clientes llama a un agente después de que falle un chatbot (Capgemini, 2024).</p>
+
+  <h3>2. Fraude por suplantación del banco</h3>
+  <p>En 2024 el fraude en pagos en el Espacio Económico Europeo llegó a 4.200 millones de euros, y los usuarios asumieron el 85&nbsp;% de las pérdidas en transferencias (EBA y BCE). El acuerdo europeo sobre servicios de pago de noviembre de 2025 obliga a los bancos a devolver el dinero cuando el estafador se hace pasar por el propio banco, así que esta pérdida pasa a ser del banco. En una operación de la Policía Nacional, 134 estafas de este tipo, sobre todo a mayores de 65 años, causaron más de 1,14 millones de euros: unos <b>8.500&nbsp;€ por caso</b>.</p>
+
+  <h3>3. Clientes que no se van</h3>
+  <p>CaixaBank obtuvo en 2025 un margen bruto de 16.270 millones de euros con 20,7 millones de clientes: unos <b>786&nbsp;€ por cliente al año</b>. Cada cliente mayor que no cambia de banco porque entiende su app conserva ese margen.</p>
+
+  <table>
+    <tr><th>Fuente de valor (€ por usuario al mes)</th><th class="r">Prudente</th><th class="r">Base</th><th class="r">Optimista</th></tr>
+    <tr><td>Consultas evitadas al mes (supuesto)</td><td class="r">0,25</td><td class="r">0,75</td><td class="r">1,5</td></tr>
+    <tr><td>→ Ahorro en atención</td><td class="r">0,87</td><td class="r">2,60</td><td class="r">5,21</td></tr>
+    <tr><td>Casos de fraude al año por cada 1.000 usuarios (supuesto)</td><td class="r">0,5</td><td class="r">1</td><td class="r">2</td></tr>
+    <tr><td>→ Fraude evitado (Willo evita 1 de cada 4)</td><td class="r">0,09</td><td class="r">0,18</td><td class="r">0,35</td></tr>
+    <tr><td>Bajas evitadas al año (supuesto, puntos porcentuales)</td><td class="r">0,25</td><td class="r">0,5</td><td class="r">1</td></tr>
+    <tr><td>→ Margen conservado</td><td class="r">0,16</td><td class="r">0,33</td><td class="r">0,65</td></tr>
+    <tr class="total"><td>Valor total por usuario al mes</td><td class="r">1,12</td><td class="r">3,11</td><td class="r">6,22</td></tr>
+  </table>
+  <div class="aviso">En el escenario prudente, el ahorro (1,12&nbsp;€) es menor que el precio (2,20&nbsp;€). En ese caso, al banco solo le compensa por el cumplimiento legal y la imagen, no por ahorro. Por eso el piloto es imprescindible antes de pedir un contrato completo.</div>
+</section>
+
+<!-- 5. Mercado -->
+<section class="seccion">
+  <p class="eyebrow">5 · Mercado</p>
+  <h2>Qué cobra el mercado</h2>
+  <p>No hay un producto público igual a Willo para bancos españoles. BBVA desarrolló su modo sencillo para mayores de forma interna. Comparamos con lo que cuesta el mismo uso (5 conversaciones o 12,5 minutos al mes) con asistentes de IA comerciales.</p>
+  <table>
+    <tr><th>Referencia</th><th>Modelo de precio</th><th class="r">€ por usuario al mes</th></tr>
+    <tr><td>Kore.ai (asistentes para banca)</td><td>Unos 0,20 $ por sesión</td><td class="r">0,89</td></tr>
+    <tr><td>Agentes de voz de empresa</td><td>0,50–1,50 $ por minuto todo incluido</td><td class="r">5,56–16,69</td></tr>
+    <tr><td>Salesforce Agentforce</td><td>2 $ por conversación</td><td class="r">8,90</td></tr>
+    <tr class="marca"><td>Willo</td><td>2,20&nbsp;€ por usuario activo, 15 minutos incluidos</td><td class="r">2,20</td></tr>
+  </table>
+  <p class="nota">El precio de Kore.ai es por sesión y la fuente no detalla si incluye voz. Los agentes de voz de empresa suelen ser para centros de llamadas, no para apps. Ninguno incluye lectura fácil ni un diseño para mayores.</p>
+
+  <h3>Otras referencias del sector</h3>
+  <ul>
+    <li><b>Herramientas de accesibilidad web:</b> la barra de Recite Me figura a 500 £ por licencia al año en el catálogo del Gobierno británico. Adapta la web, pero no explica nada.</li>
+    <li><b>Plataformas de banca de marca blanca:</b> el modelo habitual combina implantación, cuota y pago por uso, el mismo esquema que proponemos.</li>
+  </ul>
+
+  <h3>Conclusión</h3>
+  <p>Willo a 2,20&nbsp;€ está en la parte baja del mercado de asistentes de voz y por encima de los asistentes de texto. Es coherente: ofrece voz y explicación, pero su coste de voz por usuario es bajo porque la conversación es corta y dentro de la app.</p>
+
+  <h3>Peso en lo que el banco gana por cliente</h3>
+  <p>A 2,20&nbsp;€ al mes, Willo cuesta 26,40&nbsp;€ por usuario al año: el <b>3,4&nbsp;%</b> de los 786&nbsp;€ de margen bruto anual de un cliente medio de CaixaBank.</p>
+</section>
+
+<!-- 6. Implantación y cuota -->
+<section class="seccion">
+  <p class="eyebrow">6 · Implantación, cuota y piloto</p>
+  <h2>Por qué 25.000&nbsp;€, 2.000&nbsp;€ al mes y un piloto</h2>
+  <h3>Implantación: 25.000&nbsp;€</h3>
+  <p>Integrar Willo en la app de un banco supone unas 480 horas (2 ingenieros durante 6 semanas). A 45&nbsp;€ la hora de coste empresa son 21.600&nbsp;€, más la formación de oficinas y la adaptación a la marca.</p>
+
+  <h3>Comprar o desarrollar internamente</h3>
+  <table>
+    <tr><th>Banco mediano, primer año</th><th class="r">Con Willo</th><th class="r">Desarrollo interno</th></tr>
+    <tr><td>Equipo (supuesto: 5 personas a 60.000&nbsp;€ de coste empresa)</td><td class="r">—</td><td class="r">300.000&nbsp;€</td></tr>
+    <tr><td>Voz e IA para 9.000 usuarios</td><td class="r">incluido</td><td class="r">112.000&nbsp;€</td></tr>
+    <tr><td>Implantación y licencia</td><td class="r">286.600&nbsp;€</td><td class="r">—</td></tr>
+    <tr class="total"><td>Total</td><td class="r">286.600&nbsp;€</td><td class="r">412.000&nbsp;€</td></tr>
+    <tr><td>Tiempo hasta tenerlo en la app</td><td class="r">semanas</td><td class="r">12–18 meses (supuesto)</td></tr>
+  </table>
+
+  <h3>Riesgo legal</h3>
+  <p>La Ley 11/2023 remite al régimen sancionador de la Ley General de Derechos de las Personas con Discapacidad: hasta 90.000&nbsp;€ por infracciones graves y hasta 1.000.000&nbsp;€ por muy graves. Un año de Willo para un banco mediano cuesta menos que una sanción muy grave.</p>
+
+  <h3>Piloto: 15.000&nbsp;€ por 3 meses</h3>
+  <ul>
+    <li>Cubre la integración básica y el uso de hasta 1.000 usuarios (unos 3.100&nbsp;€ de coste de voz).</li>
+    <li>Se descuenta de la implantación si el banco continúa: el banco arriesga poco y nosotros no regalamos trabajo.</li>
+    <li>Mide lo que hoy son supuestos: minutos por usuario, llamadas y visitas evitadas (comparando con clientes sin Willo) y avisos de fraude.</li>
+  </ul>
+</section>
+
+<!-- 7. Ejemplos -->
+<section class="seccion">
+  <p class="eyebrow">7 · Ejemplos y sensibilidad</p>
+  <h2>Qué supone para un banco y para Willo</h2>
+  <table>
+    <tr><th></th><th class="r">Banco mediano</th><th class="r">Banco grande</th></tr>
+    <tr><td>Clientes de 65 años o más</td><td class="r">300.000</td><td class="r">4.000.000</td></tr>
+    <tr><td>Adopción supuesta</td><td class="r">3&nbsp;%</td><td class="r">2&nbsp;%</td></tr>
+    <tr><td>Usuarios activos</td><td class="r">9.000</td><td class="r">80.000</td></tr>
+    <tr><td>Factura mensual (cuota + usuarios)</td><td class="r">21.800&nbsp;€</td><td class="r">164.250&nbsp;€</td></tr>
+    <tr><td>Ingresos anuales para Willo</td><td class="r">261.600&nbsp;€</td><td class="r">1.971.000&nbsp;€</td></tr>
+    <tr><td>Margen bruto de Willo</td><td class="r">49&nbsp;%</td><td class="r">48&nbsp;%</td></tr>
+    <tr><td>Ahorro para el banco al mes (escenario base)</td><td class="r">27.972&nbsp;€</td><td class="r">248.639&nbsp;€</td></tr>
+    <tr class="total"><td>Beneficio neto para el banco al mes (base)</td><td class="r">6.172&nbsp;€</td><td class="r">84.389&nbsp;€</td></tr>
+    <tr><td>Beneficio neto para el banco al mes (prudente)</td><td class="r">−11.719&nbsp;€</td><td class="r">—</td></tr>
+  </table>
+  <p class="nota">CaixaBank declara más de 4 millones de clientes mayores de 65 años; el banco grande usa esa cifra como orden de magnitud. La adopción es un supuesto: BBVA activa su modo sencillo automáticamente a los mayores de 69 que no usan el móvil, lo que muestra que el banco puede impulsarla.</p>
+
+  <h3>Sensibilidad al precio por usuario</h3>
+  <table>
+    <tr><th class="r">Precio por usuario</th><th class="r">Margen de Willo (base)</th><th class="r">Ahorro del banco por euro pagado (base)</th></tr>
+    <tr><td class="r">1,70&nbsp;€</td><td class="r">39&nbsp;%</td><td class="r">1,83</td></tr>
+    <tr><td class="r">1,95&nbsp;€</td><td class="r">47&nbsp;%</td><td class="r">1,59</td></tr>
+    <tr class="marca"><td class="r">2,20&nbsp;€</td><td class="r">53&nbsp;%</td><td class="r">1,41</td></tr>
+    <tr><td class="r">2,40&nbsp;€</td><td class="r">57&nbsp;%</td><td class="r">1,29</td></tr>
+  </table>
+  <p>2,20&nbsp;€ equilibra ambos lados: Willo mantiene un margen por encima del 50&nbsp;% y el banco recupera más de lo que paga en el escenario base.</p>
+
+  <h3>Tamaño del mercado en España</h3>
+  <p>Con 10,2 millones de personas de 65 años o más, una adopción del 5&nbsp;% serían unos 509.000 usuarios activos. A 2,00&nbsp;€ de media, unos <b>12,2 millones de euros al año</b> solo en España, sin contar a las personas con discapacidad intelectual ni el resto de la UE (99 millones de mayores).</p>
+</section>
+
+<!-- 8. Riesgos y fuentes -->
+<section class="seccion">
+  <p class="eyebrow">8 · Riesgos y fuentes</p>
+  <h2>Qué hay que validar</h2>
+  <table>
+    <tr><th>Supuesto</th><th>Por qué importa</th><th>Cómo validarlo</th></tr>
+    <tr><td>0,75 consultas evitadas al mes</td><td>Es el 84&nbsp;% del valor base.</td><td>En el piloto, comparar llamadas y visitas de clientes con y sin Willo.</td></tr>
+    <tr><td>12,5 minutos al mes</td><td>Determina el coste y el margen.</td><td>Medir el uso real durante el piloto.</td></tr>
+    <tr><td>Precio de la voz (0,09 $/min)</td><td>Es casi todo el coste variable.</td><td>Pedir una tarifa de empresa a ElevenLabs y comparar con otras pilas de voz.</td></tr>
+    <tr><td>Adopción del 2–3&nbsp;%</td><td>Determina los ingresos por banco.</td><td>Acordar con el banco la activación desde la oficina.</td></tr>
+    <tr><td>Precio aceptable para el banco</td><td>Nadie ha pagado aún por Willo.</td><td>Entrevistas con bancos a través de la AEB y del Startup Programme.</td></tr>
+  </table>
+
+  <h3>Fuentes</h3>
+  <ol class="fuente">
+    <li>ElevenLabs, precios de Agents y guía de precios de agentes de voz (elevenlabs.io/pricing/agents).</li>
+    <li>Inworld, Murf, KrispCall y Telnyx: estimaciones de coste por minuto de agentes de voz (2026).</li>
+    <li>Bain &amp; Company, «Bank branch and call center traffic jam»: coste por interacción en oficina, teléfono y móvil.</li>
+    <li>Capgemini (2024) y Backbase: clientes que llaman a un agente después de un chatbot fallido.</li>
+    <li>EBA y BCE, informe conjunto sobre fraude en pagos (diciembre de 2025).</li>
+    <li>Parlamento Europeo, acuerdo sobre el Reglamento de Servicios de Pago, 27 de noviembre de 2025.</li>
+    <li>Ministerio del Interior, Policía Nacional: detenidos 43 estafadores que suplantaban a departamentos antifraude de bancos.</li>
+    <li>CaixaBank, Informe Financiero 2025 y comunicados sobre clientes mayores de 65 años.</li>
+    <li>GfK, citado por Forbes (2025): frecuencia de uso de las apps bancarias.</li>
+    <li>Kore.ai (precio por sesión, vía G2), Salesforce Agentforce, Recite Me (G-Cloud del Gobierno británico).</li>
+    <li>Ley 11/2023 de accesibilidad (BOE-A-2023-11022) y análisis de Fieldfisher y Cuatrecasas sobre su régimen sancionador.</li>
+    <li>CSIC, «Un perfil de las personas mayores en España 2026»; Eurostat, «Demography of Europe 2026».</li>
+    <li>BBVA, adaptación de su app para el colectivo sénior (2022).</li>
+  </ol>
+</section>
+
+</body>
+</html>

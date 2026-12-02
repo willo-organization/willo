@@ -1,7 +1,7 @@
 """API de Willo.
 
 Las rutas de /api/personas/{id}/... son las herramientas que usa Noa,
-el agente de voz de ElevenLabs (ver agent/tools.json), y las pantallas del frontend.
+el agente de voz de ElevenLabs (ver app/agent/tools.json), y las pantallas del frontend.
 """
 
 from __future__ import annotations
@@ -27,10 +27,12 @@ from .limites import LIMITE_APP
 from .notify import avisar
 from .store import hoy, store
 
-# Carga las claves del archivo .env de la raíz del repo. No pisa variables que ya existan.
+# Carga las claves de app/.env o del .env de la raíz del repo. No pisa variables que ya existan.
 try:
     from dotenv import load_dotenv
-    load_dotenv(Path(__file__).resolve().parents[2] / ".env")
+    raiz = Path(__file__).resolve().parents[2]
+    for carpeta in (raiz / "app", raiz):
+        load_dotenv(carpeta / ".env")
 except ImportError:
     pass
 
