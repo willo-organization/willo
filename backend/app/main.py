@@ -6,6 +6,7 @@ el agente de voz de ElevenLabs (ver agent/tools.json), y las pantallas del front
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import unicodedata
@@ -22,10 +23,10 @@ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Resp
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import budget, documents, easyread, expenses, limites, notify, purchases, report, risk, support
+from . import budget, cuentas, documents, easyread, expenses, limites, notify, purchases, report, risk, support
 from .limites import LIMITE_APP
 from .notify import avisar
-from .store import hoy, store
+from .store import cuenta_actual, hoy, store
 
 # Carga las claves del archivo .env de la raíz del repo. No pisa variables que ya existan.
 try:
@@ -66,6 +67,44 @@ async def datos_no_validos(request: Request, e: RequestValidationError):
                           f"{nombre} ha intentado una operación de {easyread.euros(absurdo['input'])}. El importe no es válido.")
     from fastapi.exception_handlers import request_validation_exception_handler
     return await request_validation_exception_handler(request, e)
+
+
+@app.middleware("http")
+async def cuenta_real(request: Request, call_next):
+    """Rutas de una cuenta real: comprueba la sesión, lee sus datos y los guarda si han cambiado."""
+    persona_id = cuentas.id_de_ruta(request.url.path)
+    if not persona_id:
+        return await call_next(request)
+
+    def error(status: int, codigo: str, texto: str) -> JSONResponse:
+        return JSONResponse(status_code=status, content={"error": codigo, "texto_lectura_facil": texto})
+
+    if not cuentas.configurado():
+        return error(503, "sin_cuentas", "Las cuentas todavía no están activadas.")
+    try:
+        await cuentas.comprobar_sesion(persona_id, request.headers.get("authorization"))
+        datos, version = await cuentas.cargar(persona_id)
+    except cuentas.SinSesion:
+        return error(401, "sin_sesion", "Tienes que entrar en tu cuenta.")
+    except httpx.HTTPError:
+        return error(503, "sin_conexion", "Ahora no puedo ver tus datos. Prueba otra vez en un rato.")
+
+    antes = json.dumps(datos)
+    ficha = cuenta_actual.set(datos)
+    try:
+        respuesta = await call_next(request)
+    finally:
+        cuenta_actual.reset(ficha)
+    if respuesta.status_code >= 500 or json.dumps(datos) == antes:
+        return respuesta
+    try:
+        # shortcut: si el guardado falla, un aviso de Telegram ya puede haber salido; arreglar en la fase de Telegram.
+        await cuentas.guardar(datos, version)
+    except cuentas.Conflicto:
+        return error(409, "cambiado", "Tus datos han cambiado en otro móvil. Prueba otra vez.")
+    except httpx.HTTPError:
+        return error(503, "no_guardado", "No se ha podido guardar. Prueba otra vez en un rato.")
+    return respuesta
 
 
 STATIC = Path(__file__).parent / "static"
@@ -623,6 +662,8 @@ def fijar_confianza(persona_id: str, s: SeleccionConfianza):
 def reiniciar_confianza(persona_id: str):
     """Demo: el círculo vuelve a ser el de los datos de ejemplo (solo Ana). Lo llama la pantalla al recargarse."""
     _persona(persona_id)
+    if persona_id not in store.personas:
+        raise HTTPException(404, "Solo se puede reiniciar el círculo de la demo")
     store.reiniciar_circulo(persona_id)
     return {"circulo": support.describir(_persona(persona_id))}
 
