@@ -13,6 +13,8 @@ from typing import Any
 
 import httpx
 
+from .store import cuenta_actual
+
 log = logging.getLogger("willo.notify")
 
 
@@ -67,7 +69,9 @@ def mandar_otra_vez(persona: dict[str, Any], aviso: dict[str, Any], texto: str) 
 
 def _telegram(miembro: dict[str, Any], texto: str) -> None:
     token = os.getenv("TELEGRAM_BOT_TOKEN")
-    chat = miembro.get("telegram_chat_id") or os.getenv("TELEGRAM_CHAT_ID_DEMO")
+    chat = miembro.get("telegram_chat_id")
+    if not chat and not cuenta_actual.get():  # el chat de la demo no recibe avisos de cuentas reales
+        chat = os.getenv("TELEGRAM_CHAT_ID_DEMO")
     if not token or not chat:
         return
     try:

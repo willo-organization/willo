@@ -10,16 +10,20 @@ from __future__ import annotations
 import copy
 import json
 import os
+from contextvars import ContextVar
 from datetime import date
 from pathlib import Path
 from typing import Any
 
 SEED_PATH = Path(__file__).resolve().parent.parent / "data" / "seed.json"
 
+# La cuenta real de esta petición (la pone main.py). None en la demo.
+cuenta_actual: ContextVar[dict[str, Any] | None] = ContextVar("cuenta_actual", default=None)
+
 
 def hoy() -> date:
     """Fecha de "hoy". Se puede fijar con WILLO_HOY=AAAA-MM-DD para demos y tests."""
-    fijada = os.getenv("WILLO_HOY")
+    fijada = None if cuenta_actual.get() else os.getenv("WILLO_HOY")  # una cuenta real usa la fecha real
     return date.fromisoformat(fijada) if fijada else date.today()
 
 
@@ -77,7 +81,8 @@ class Store:
         self.personas[persona_id]["circulo_apoyo"] = copy.deepcopy(inicial["circulo_apoyo"])
 
     def persona(self, persona_id: str) -> dict[str, Any] | None:
-        return self.personas.get(persona_id)
+        cuenta = cuenta_actual.get()
+        return cuenta if cuenta and cuenta["id"] == persona_id else self.personas.get(persona_id)
 
 
 store = Store()
