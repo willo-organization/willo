@@ -1,0 +1,5 @@
+Atkinson Hyperlegible Next y Atkinson Hyperlegible Mono
+Autor: Braille Institute of America
+Licencia: SIL Open Font License 1.1 (https://openfontlicense.org)
+Descargadas de Google Fonts (fonts.google.com) el 2 de diciembre de 2026.
+Archivos: variables, peso 200–800, subconjuntos latin y latin-ext en WOFF2.

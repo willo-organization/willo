@@ -1,0 +1,260 @@
+@font-face { font-family: 'Atkinson Hyperlegible Next'; font-weight: 200 800; src: url('../fuentes/atkinson-hyperlegible-next-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Atkinson Hyperlegible Mono'; font-weight: 200 800; src: url('../fuentes/atkinson-hyperlegible-mono-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-weight: 100 900; src: url('../../web/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2'); }
+@page { size: A4 landscape; margin: 0; }
+:root { --salvia: #6A8059; --verde: #3E5A34; --noche: #0E140D; --papel: #F5F7F0; --crema: #F4F5EF; --salvia-clara: #D3DFC8; --salvia-suave: #E4EBDC; --tinta: #1E2A1B; --gris: #4A5745; --miel: #E9A23B; --coral: #E0735A; --cielo: #9CC3E0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--papel); }
+body { font-family: 'Atkinson Hyperlegible Next', Arial, sans-serif; color: var(--tinta); font-size: 10pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+svg { display: block; width: 100%; height: auto; }
+b { font-weight: 650; }
+
+/* Página */
+.hoja { width: 297mm; height: 210mm; padding: 16mm 18mm 15mm; position: relative; overflow: hidden; break-after: page; background: var(--papel); }
+.pie { position: absolute; left: 18mm; right: 18mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 7.5pt; letter-spacing: .06em; color: var(--gris); text-transform: uppercase; }
+.seccion { font-size: 8pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--salvia); margin-bottom: 3mm; }
+h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 580; font-size: 25pt; line-height: 1.08; letter-spacing: -0.015em; color: var(--verde); margin-bottom: 4mm; max-width: 190mm; }
+.entradilla { font-size: 11pt; color: var(--gris); max-width: 200mm; margin-bottom: 6mm; }
+.texto { font-size: 10pt; margin-bottom: 3mm; max-width: 120mm; }
+.et { font-size: 7.5pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--verde); margin-bottom: 1.5mm; }
+.nota { font-size: 7.8pt; color: var(--gris); margin-top: 3mm; }
+.lista { list-style: none; display: flex; flex-direction: column; gap: 1.6mm; }
+.lista li { padding-left: 4.5mm; position: relative; font-size: 9.6pt; }
+.lista li::before { content: ''; position: absolute; left: 0; top: 2.1mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--salvia); }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14mm; }
+.dos.centro { align-items: center; height: 168mm; }
+.tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+.tarjeta { background: var(--salvia-suave); border-radius: 4mm; padding: 6mm; }
+.tarjeta p:last-child { font-size: 10pt; }
+
+/* Portada */
+.portada { background: var(--noche); color: var(--crema); padding: 0; }
+.portada-simbolo { position: absolute; right: -28mm; top: 8mm; width: 190mm; opacity: .95; }
+.portada-texto { position: absolute; left: 22mm; bottom: 34mm; }
+.portada-wm { width: 62mm; margin-bottom: 9mm; }
+.portada h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 560; font-size: 40pt; line-height: 1; letter-spacing: -0.02em; margin-bottom: 4mm; }
+.portada-texto p { font-size: 10pt; color: #B9C4AE; letter-spacing: .04em; }
+.portada-lema { position: absolute; left: 22mm; bottom: 14mm; font-size: 8pt; letter-spacing: .16em; text-transform: uppercase; color: #8C9B7E; }
+
+/* Índice */
+.indice { list-style: none; columns: 2; column-gap: 10mm; padding-top: 12mm; }
+.indice li { display: flex; gap: 4mm; align-items: baseline; padding: 2.4mm 0; border-bottom: 0.25mm solid var(--salvia-clara); font-size: 10.5pt; break-inside: avoid; }
+.indice span { font-family: 'Fraunces', Georgia, serif; font-weight: 580; color: var(--salvia); font-size: 10pt; width: 7mm; }
+
+/* Esencia */
+.atributos { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.atributos div { background: #fff; border: 0.3mm solid var(--salvia-clara); border-radius: 4mm; padding: 5mm; }
+.atributos b { display: block; font-family: 'Fraunces', Georgia, serif; font-weight: 580; font-size: 15pt; color: var(--verde); margin-bottom: 1mm; }
+.atributos span { font-size: 9pt; color: var(--gris); }
+.lema { font-family: 'Fraunces', Georgia, serif; font-weight: 580; font-size: 13pt; color: var(--verde); }
+
+/* Símbolo */
+.icono-grande { width: 132mm; margin: 0 auto; filter: drop-shadow(0 6mm 10mm rgba(14, 20, 13, .12)); }
+.construccion { width: 100%; border-radius: 4mm; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 9.2pt; margin-top: 3mm; }
+.tabla th, .tabla td { text-align: left; padding: 2mm 2.5mm; border-bottom: 0.25mm solid var(--salvia-clara); }
+.tabla th { font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; color: var(--verde); }
+.tabla td:last-child { font-weight: 650; }
+
+/* Versiones */
+.versiones .caja-logo { background: #fff; border-radius: 4mm; padding: 6mm; height: 92mm; display: flex; flex-direction: column; }
+.caja-logo > div { flex: 1; display: flex; align-items: center; justify-content: center; }
+.caja-logo .wm svg { width: 52mm; }
+.caja-logo .ic svg { width: 34mm; }
+.caja-logo .hz svg { width: 66mm; }
+.caja-logo p:last-child { font-size: 9pt; color: var(--gris); }
+.cobranding { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10mm; align-items: center; margin-top: 7mm; }
+.banco { display: flex; align-items: center; gap: 3mm; background: #fff; border-radius: 4mm; padding: 6mm 8mm; }
+.banco-logo { font-weight: 800; font-size: 15pt; letter-spacing: -0.02em; color: var(--tinta); }
+.sep, .con { color: var(--gris); font-size: 10pt; }
+.hz-p svg { width: 18mm; }
+.cobranding p { font-size: 9.6pt; }
+
+/* Área de respeto */
+.respeto { position: relative; background: #fff; border-radius: 4mm; height: 72mm; display: flex; align-items: center; justify-content: center; margin-bottom: 5mm; }
+.zona { width: 70mm; outline: 0.35mm dashed var(--coral); outline-offset: 9mm; }
+.x { position: absolute; font-family: 'Fraunces', Georgia, serif; font-style: italic; color: var(--coral); font-size: 11pt; }
+.x1 { top: 9mm; left: 50%; } .x2 { bottom: 9mm; left: 50%; } .x3 { left: 18mm; top: 47%; } .x4 { right: 18mm; top: 47%; }
+.tamanos { display: flex; gap: 8mm; align-items: flex-end; margin-top: 7mm; }
+.tamanos > div { width: 16px; height: 16px; position: relative; }
+.tamanos svg { width: 100%; height: 100%; }
+.tamanos span { position: absolute; top: calc(100% + 2mm); left: 0; font-size: 7.5pt; color: var(--gris); white-space: nowrap; }
+
+/* Color del logo */
+.mosaico { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.tile { border-radius: 4mm; height: 52mm; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; border: 0.25mm solid rgba(30, 42, 27, .08); }
+.tile .wm svg { width: 46mm; } .tile .ic svg { width: 26mm; } .tile .hz svg { width: 56mm; }
+.tile p { position: absolute; left: 4mm; bottom: 3mm; font-size: 7.5pt; color: var(--gris); background: rgba(255, 255, 255, .85); padding: .5mm 2mm; border-radius: 2mm; }
+
+/* Usos incorrectos */
+.malos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; }
+.mal-img { position: relative; background: #fff; border-radius: 4mm; height: 50mm; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.mal-img > div { width: 28mm; height: 28mm; }
+.mal-img svg { width: 100%; height: 100%; }
+.aspa { position: absolute; top: 3mm; right: 3mm; width: 7mm; height: 7mm; border-radius: 50%; background: var(--coral); color: #fff; font-size: 9pt; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.mal p { font-size: 9pt; margin-top: 2mm; }
+
+/* Paleta */
+.paleta { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3.5mm; }
+.paleta.acentos { grid-template-columns: repeat(7, 1fr); }
+.muestra .chip { height: 26mm; border-radius: 3mm; padding: 2.5mm; font-family: 'Fraunces', Georgia, serif; font-weight: 580; font-size: 10pt; display: flex; align-items: flex-end; border: 0.25mm solid rgba(30, 42, 27, .08); }
+.paleta.acentos .chip { height: 16mm; }
+.muestra .cod { font-size: 6.6pt; color: var(--gris); margin: 1.5mm 0 1mm; line-height: 1.35; }
+.muestra p { font-size: 7.8pt; line-height: 1.35; }
+.muestra .uso { font-weight: 700; color: var(--verde); margin-top: 1mm; }
+
+/* Contraste */
+.contraste td { padding: 1.4mm 2.5mm; font-size: 8.6pt; }
+.par { display: inline-flex; width: 8mm; height: 6mm; align-items: center; justify-content: center; border-radius: 1.5mm; font-weight: 700; margin-right: 2.5mm; font-size: 8pt; border: 0.25mm solid rgba(30, 42, 27, .1); vertical-align: middle; }
+.sims { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 2mm; }
+.sim span { display: block; height: 9mm; }
+.sim span:first-child { border-radius: 2mm 2mm 0 0; }
+.sim span:nth-child(2) { border-radius: 0 0 2mm 2mm; }
+.sim p { font-size: 7.5pt; margin-top: 1mm; }
+
+/* Tipografía */
+.espec { display: flex; gap: 5mm; align-items: center; margin-bottom: 5mm; }
+.muestra-f, .muestra-g { font-size: 42pt; line-height: 1; width: 30mm; color: var(--verde); }
+.muestra-f { font-family: 'Fraunces', Georgia, serif; font-weight: 580; }
+.muestra-g { font-family: 'Atkinson Hyperlegible Next', Arial, sans-serif; font-weight: 600; }
+.espec p:last-child { font-size: 9.2pt; }
+.escala { background: #fff; border-radius: 4mm; padding: 5mm 7mm; }
+.paso { display: flex; flex-direction: column; padding: 1.6mm 0; border-bottom: 0.25mm solid var(--salvia-clara); }
+.paso:last-child { border: none; }
+.paso span { font-size: 7pt; color: var(--gris); letter-spacing: .06em; text-transform: uppercase; }
+.paso b { line-height: 1.15; color: var(--tinta); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+
+/* Tono de voz */
+.reglas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; }
+.regla { background: #fff; border-radius: 4mm; padding: 5mm; display: flex; flex-direction: column; gap: 3mm; }
+.regla .si, .regla .no { font-size: 9.2pt; padding-left: 6mm; position: relative; }
+.regla .si::before, .regla .no::before { position: absolute; left: 0; top: 0; font-weight: 800; }
+.regla .si::before { content: 'Sí'; color: var(--verde); font-size: 7.5pt; top: .5mm; }
+.regla .no { color: var(--gris); text-decoration: line-through; text-decoration-color: rgba(224, 115, 90, .7); }
+.regla .no::before { content: 'No'; color: var(--coral); font-size: 7.5pt; top: .5mm; text-decoration: none; display: inline-block; }
+
+/* Elementos gráficos */
+.recurso { margin-bottom: 4mm; border-radius: 4mm; overflow: hidden; }
+.iconos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3mm; margin-bottom: 4mm; }
+.icono { background: #fff; border-radius: 3mm; padding: 3mm 2mm; display: flex; flex-direction: column; align-items: center; gap: 1.5mm; }
+.icono svg { width: 9mm; height: 9mm; fill: none; stroke: var(--verde); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icono span { font-size: 7.5pt; }
+
+/* Fotografía */
+.foto-si, .foto-no { background: #fff; border-radius: 4mm; padding: 7mm; border-top: 1.2mm solid var(--salvia); }
+.foto-no { border-top-color: var(--coral); }
+.franja { display: flex; align-items: center; gap: 2mm; margin-top: 8mm; }
+.franja span { width: 22mm; height: 12mm; border-radius: 2mm; }
+.franja p { font-size: 8pt; color: var(--gris); margin-left: 4mm; }
+
+/* Aplicaciones */
+.apps { display: grid; grid-template-columns: .8fr 1.2fr 1fr; gap: 8mm; align-items: end; }
+.app .et { margin-top: 3mm; }
+.movil { width: 58mm; height: 112mm; border-radius: 9mm; background: var(--tinta); padding: 3mm; margin: 0 auto; }
+.pantalla { width: 100%; height: 100%; border-radius: 7mm; background: linear-gradient(160deg, #DCE3D3, #B9C7AD); display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; padding: 9mm 4mm; align-content: start; }
+.app-ico { aspect-ratio: 1; position: relative; }
+.app-ico.vacio { background: rgba(255, 255, 255, .55); border-radius: 22%; }
+.app-ico svg { width: 100%; height: 100%; }
+.app-ico span { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font-size: 6pt; margin-top: .6mm; }
+.tarjetas-v { display: flex; flex-direction: column; gap: 4mm; align-items: center; }
+.tv { width: 85mm; height: 55mm; border-radius: 2mm; box-shadow: 0 2mm 6mm rgba(14, 20, 13, .12); }
+.anverso { background: var(--salvia); display: flex; align-items: center; justify-content: center; }
+.anverso svg { width: 26mm; }
+.reverso { background: #fff; padding: 6mm 7mm; display: flex; flex-direction: column; justify-content: space-between; font-size: 8pt; }
+.tv-wm svg { width: 22mm; }
+.tv-dato { color: var(--gris); font-size: 7pt; }
+.firma { background: #fff; border-radius: 4mm; padding: 6mm; font-size: 8.5pt; margin-bottom: 4mm; }
+.firma-hz svg { width: 34mm; margin-bottom: 3mm; }
+.cabecera-banco { background: #fff; border-radius: 4mm; padding: 5mm 6mm; display: flex; justify-content: space-between; align-items: center; }
+.cabecera-banco > span:first-child { font-weight: 800; font-size: 12pt; }
+.con-w { display: flex; align-items: center; gap: 2mm; font-size: 8pt; color: var(--gris); }
+.con-w svg { width: 14mm; }
+
+/* Cierre */
+.nuncas { display: flex; flex-direction: column; gap: 3mm; }
+.nunca { background: #fff; border-radius: 3mm; padding: 3.5mm 5mm; border-left: 1.2mm solid var(--coral); display: flex; flex-direction: column; }
+.nunca b { font-size: 10pt; }
+.nunca span { font-size: 8.8pt; color: var(--gris); }
+.cierre { background: #fff; border-radius: 5mm; padding: 8mm; }
+.cierre-ic { width: 24mm; margin-bottom: 6mm; }
+
+/* Ajustes de ocupación de página */
+.reglas { margin-top: 2mm; }
+.regla { min-height: 104mm; padding: 7mm 6mm; gap: 5mm; }
+.regla .et { font-size: 8pt; min-height: 12mm; }
+.regla .si, .regla .no { font-size: 11pt; line-height: 1.45; padding-left: 7mm; }
+.regla .no { text-decoration-thickness: 0.3mm; }
+.iconos { grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.icono { padding: 6mm 3mm; gap: 2.5mm; }
+.icono svg { width: 13mm; height: 13mm; }
+.icono span { font-size: 9pt; }
+.foto-si, .foto-no { padding: 9mm; min-height: 96mm; }
+.foto-si .lista li, .foto-no .lista li { font-size: 11pt; margin-bottom: 1.5mm; }
+.franja span { width: 34mm; height: 18mm; }
+.mal-img { height: 62mm; }
+.mal-img > div { width: 36mm; height: 36mm; }
+.mal p { font-size: 10pt; }
+.muestra .chip { height: 42mm; font-size: 11.5pt; padding: 3mm; }
+.paleta.acentos .chip { height: 22mm; }
+.muestra .cod { font-size: 7.2pt; }
+.muestra p { font-size: 8.6pt; }
+.apps { align-items: center; height: 150mm; }
+
+/* Tipografía en la app */
+.tipo-app .tarjeta.blanca { background: #fff; display: flex; flex-direction: column; gap: 4mm; min-height: 112mm; }
+.demo-titulo { font-family: 'Atkinson Hyperlegible Next', Arial, sans-serif; font-weight: 650; font-size: 22pt; line-height: 1.15; color: var(--verde); }
+.demo-texto { font-size: 11pt; line-height: 1.5; }
+.confusion { font-family: 'Atkinson Hyperlegible Mono', monospace; font-weight: 500; font-size: 30pt; letter-spacing: .06em; color: var(--coral); line-height: 1.1; }
+.codigo { display: inline-block; margin-top: 1mm; font-family: 'Atkinson Hyperlegible Mono', monospace; font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: .04em; background: var(--salvia-suave); padding: .8mm 2mm; border-radius: 1.5mm; }
+.demo-fraunces { font-family: 'Fraunces', Georgia, serif; font-weight: 580; font-size: 22pt; line-height: 1.1; color: var(--verde); }
+.construccion-pag .construccion { border: 0.3mm solid var(--salvia-clara); }
+.caja-logo .hz svg { width: 62mm; }
+
+/* Ajustes tras la revisión página a página */
+.versiones .caja-logo { height: 104mm; }
+.caja-logo > div { flex: none; height: 58mm; }
+.caja-logo .et { margin-top: 6mm; }
+.cobranding { margin-top: 8mm; }
+.banco { padding: 8mm 10mm; }
+.banco-logo { font-size: 17pt; }
+.hz-p svg { width: 22mm; }
+.respeto { height: 88mm; }
+.respeto-ic { display: flex; align-items: center; gap: 8mm; margin-top: 7mm; background: #fff; border-radius: 4mm; padding: 7mm 8mm; }
+.zona-ic { width: 20mm; flex: none; outline: 0.35mm dashed var(--coral); outline-offset: 5mm; margin: 5mm; }
+.respeto-ic p { font-size: 9.2pt; color: var(--gris); }
+.tamanos { margin-top: 9mm; }
+.combinacion { margin-top: 7mm; background: #fff; border-radius: 4mm; padding: 6mm 7mm; }
+.comb-t { font-family: 'Fraunces', Georgia, serif; font-weight: 580; font-size: 20pt; color: var(--verde); line-height: 1.1; margin-bottom: 2mm; }
+.comb-p { font-size: 10.5pt; line-height: 1.5; }
+.apps { align-items: end; height: 150mm; }
+.dos.arriba { align-items: start; }
+
+/* Segunda revisión */
+.zona { position: relative; }
+.zona .x { position: absolute; font-size: 10pt; }
+.zona .x1 { top: -7mm; left: 50%; transform: translateX(-50%); }
+.zona .x2 { bottom: -7.5mm; left: 50%; transform: translateX(-50%); }
+.zona .x3 { left: -6.5mm; top: 50%; transform: translateY(-50%); }
+.zona .x4 { right: -6.5mm; top: 50%; transform: translateY(-50%); }
+.apps { align-items: start; height: auto; margin-top: 6mm; }
+.app { display: grid; grid-template-rows: 124mm auto; }
+.app > :first-child { align-self: center; }
+.pila { display: flex; flex-direction: column; gap: 5mm; }
+.pila .firma { margin-bottom: 0; }
+.dos.arriba { align-items: stretch; }
+.nunca { padding: 4.5mm 6mm; }
+.nunca b { font-size: 11pt; }
+.nunca span { font-size: 9.6pt; }
+.nuncas { gap: 4mm; }
+.cierre { display: flex; flex-direction: column; justify-content: center; }
+
+/* Móvil: más aire bajo el nombre de la app */
+.pantalla { row-gap: 8mm; column-gap: 3.5mm; padding-top: 10mm; }
+.app-ico span { margin-top: 1.6mm; font-size: 6.3pt; }
+
+.muestra-m { font-family: 'Atkinson Hyperlegible Mono', monospace; font-weight: 500; font-size: 34pt; line-height: 1; width: 30mm; color: var(--verde); }
+.confusion { color: var(--verde); }
+.codigo { font-size: 9pt; letter-spacing: 0; }
+/* Móvil: el nombre pegado a su icono, sin más hueco entre filas */
+.pantalla { row-gap: 3.5mm; column-gap: 3.5mm; padding-top: 9mm; }
+.app-ico span { margin-top: 0.3mm; font-size: 5.6pt; line-height: 1; }

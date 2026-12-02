@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willo · Pitch</title>
+<meta name="description" content="Willo: tu voluntad, tu dinero. Presentación del hackathon.">
+<link rel="icon" href="img/qr-willo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400..700&family=Figtree:wght@400..800&display=swap">
+<style>
+:root {
+  --fondo: #F5F7F0;
+  --salvia: #D3DFC8;
+  --salvia-media: #A3B18F;
+  --verde: #3E5A34;
+  --texto: #1E2A1B;
+  --suave: #4A5745;
+  --noche: #0E140D;
+  --crema: #F4F5EF;
+  --miel: #E9A23B;
+  --coral: #E0735A;
+  --cielo: #9CC3E0;
+}
+
+body { font-family: 'Figtree', Arial, sans-serif; color: var(--texto); }
+
+section {
+  padding: 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  background: var(--fondo);
+  color: var(--texto);
+  box-sizing: border-box;
+}
+section.oscuro { background: var(--noche); color: var(--crema); }
+section.verde { background: var(--verde); color: var(--crema); }
+section.salvia { background: var(--salvia); }
+section.miel { background: var(--miel); color: var(--noche); }
+section.pie { padding: 128px 128px 160px; }
+
+/* Tipos: 160 / 88 / 44 / 32 / 24 */
+h1, h2, h3, .num { font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.02em; }
+h1 { font-size: 160px; line-height: 0.95; }
+h2 { font-size: 88px; line-height: 1; }
+h3 { font-size: 44px; line-height: 1.05; }
+p { font-size: 32px; line-height: 1.35; }
+.lead { font-size: 32px; line-height: 1.4; max-width: 900px; }
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--verde); }
+section.oscuro .eyebrow, section.verde .eyebrow { color: var(--salvia); }
+section.miel .eyebrow { color: var(--noche); }
+.small { font-size: 24px; line-height: 1.35; color: var(--suave); }
+section.oscuro .small, section.verde .small { color: var(--salvia); }
+.num { font-size: 88px; line-height: 1; }
+.big { font-size: 160px; line-height: 0.92; font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.03em; }
+
+.fila { display: flex; flex-direction: row; gap: 64px; align-items: center; flex: 1; }
+.col { display: flex; flex-direction: column; gap: 32px; flex: 1; }
+.pie-txt { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--suave); }
+section.oscuro .pie-txt, section.verde .pie-txt { color: var(--salvia); }
+
+/* Móvil */
+.movil { background: var(--texto); padding: 10px; border-radius: 48px; display: flex; }
+.movil img { width: 330px; height: 714px; border-radius: 40px; object-fit: cover; }
+
+/* Tarjetas */
+.tarjetas { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+.tarjetas3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.tarjeta { border-radius: 40px; padding: 40px; display: flex; flex-direction: column; gap: 20px; background: var(--fondo); color: var(--texto); }
+.tarjeta.verde { background: var(--verde); color: var(--crema); }
+.tarjeta.cielo { background: var(--cielo); color: var(--noche); }
+.tarjeta.miel { background: var(--miel); color: var(--noche); }
+.tarjeta.salvia { background: var(--salvia); }
+.tarjeta.salvia2 { background: #E4EBDC; }
+.tarjeta .quien { font-size: 24px; font-weight: 700; }
+.tarjeta p { font-size: 28px; line-height: 1.3; }
+.tarjeta .num { font-size: 88px; line-height: 1; }
+
+/* Burbujas de chat */
+.chat { display: flex; flex-direction: column; gap: 20px; background: var(--cielo); border-radius: 40px; padding: 40px; }
+.burbuja { font-size: 32px; padding: 20px 28px; border-radius: 28px; background: var(--fondo); }
+.burbuja.yo { background: var(--verde); color: var(--crema); font-weight: 600; align-self: flex-end; }
+.cuenta { font-family: 'Fraunces', Georgia, serif; font-size: 56px; font-weight: 600; line-height: 1.1; }
+.verde-t { color: var(--verde); }
+
+/* Barras */
+.barra { height: 24px; border-radius: 12px; background: var(--salvia); display: flex; }
+.barra div { height: 24px; border-radius: 12px; }
+
+/* Llegada */
+@keyframes entrar { from { opacity: 0; transform: translateY(28px); } }
+.in { animation: entrar 700ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+/* QR */
+.qr { background: var(--crema); border-radius: 40px; padding: 40px; display: flex; }
+.qr img { width: 420px; height: 420px; object-fit: contain; }
+/* Visor: una diapositiva de 1920×1080 escalada a la ventana. */
+html, body { margin: 0; height: 100%; background: #0E140D; overflow: hidden; }
+#escenario { position: fixed; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#escenario > section { position: absolute; inset: 0; width: 1920px; height: 1080px; display: none; }
+#escenario > section.activa { display: flex; }
+section * { margin: 0; }
+section aside { display: none; }
+section { position: relative; }
+#nav { position: fixed; right: 16px; bottom: 12px; font: 600 14px Figtree, Arial, sans-serif; color: #A3B18F; user-select: none; }
+#nav button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 8px 10px; }
+@media (prefers-reduced-motion: reduce) { .in { animation: none; } }
+#competencia table { border-collapse: collapse; }
+#competencia th, #competencia td { padding: 18px 16px; border-bottom: 2px solid var(--salvia); }
+#competencia th:last-child, #competencia td:last-child { background: var(--verde); color: var(--crema) !important; font-weight: 700; }
+</style>
+</head>
+<body>
+<main id="escenario">
+<section id="cover" data-transition="fade">
+<div class="fila">
+<div class="col">
+<p class="eyebrow in">willo</p>
+<h1 class="in" style="--i:1">Tu voluntad,<br>tu dinero.</h1>
+<p class="lead in" style="--i:2">El modo fácil de tu banco: una app de dinero que se usa hablando y en lectura fácil, para personas con discapacidad intelectual.</p>
+</div>
+<div class="movil in" style="--i:3"><img src="img/01-inicio.png" alt="Pantalla de inicio de Javi en Willo: le quedan 210 euros hasta el día 30"></div>
+</div>
+<aside>Hola, somos Willo. Tu voluntad, tu dinero. Willo es el modo fácil de tu banco: una app de dinero que se usa hablando y en lectura fácil, pensada para personas con discapacidad intelectual. En tres minutos os contamos para quién es, cómo funciona y por qué los bancos la van a necesitar.</aside>
+</section>
+<section id="problema" class="salvia pie">
+<p class="eyebrow in">El problema</p>
+<div class="fila">
+<div class="col">
+<h2 class="in" style="--i:1">Hecho para Javi.</h2>
+<p class="lead in" style="--i:2">34 años, trabaja en una lavandería y cobra 980 € al mes. La app de su banco usa palabras técnicas y mucho texto. Así que pregunta a su familia para todo, o se arriesga a que le engañen.</p>
+</div>
+<div class="tarjeta in" style="--i:3; width:720px; flex:none; padding:56px; gap:32px">
+<p class="num verde-t">1 de cada 3</p>
+<p>personas con discapacidad intelectual usa internet a menudo. En la población general, el 84 %.</p>
+<div style="display:flex; flex-direction:column; gap:12px">
+<p style="font-size:24px; font-weight:700">Con discapacidad intelectual · 33 %</p>
+<div class="barra"><div style="width:33%; background:var(--verde)"></div></div>
+<p style="font-size:24px; font-weight:700; margin-top:12px">Población general · 84 %</p>
+<div class="barra"><div style="width:84%; background:var(--salvia-media)"></div></div>
+</div>
+</div>
+</div>
+<p class="pie-txt">Fuente: INE, datos de 2022, citados por Plena inclusión.</p>
+<aside>Este es Javi. Tiene 34 años, trabaja en una lavandería y cobra 980 euros al mes. Quiere decidir sobre su dinero, como cualquiera. Pero la app de su banco está llena de palabras técnicas. Y no es solo Javi: solo una de cada tres personas con discapacidad intelectual usa internet a menudo, frente al 84 % de la población.</aside>
+</section>
+<section id="ley" class="miel" style="justify-content:center">
+<p class="eyebrow in">Por qué ahora</p>
+<p class="big in" style="--i:1">Junio de 2025.</p>
+<p class="lead in" style="--i:2; max-width:1200px">Desde entonces, la ley obliga a los bancos a ser accesibles (Ley 11/2023, que viene de una directiva europea). La banca digital dejaba fuera justo a quien más apoyo necesita. Ahora tiene que contar con ellos.</p>
+<aside>¿Por qué ahora? Desde junio de 2025 la ley obliga a los bancos a ser accesibles. Es la Ley 11/2023, que traspone una directiva europea, así que aplica en toda la Unión. Los bancos tienen una obligación y no tienen una solución. Ahí entra Willo.</aside>
+</section>
+<section id="solucion">
+<p class="eyebrow in">La solución</p>
+<div class="fila">
+<div class="col">
+<h2 class="in" style="--i:1">Noa hace la cuenta.<br>Javi decide.</h2>
+<p class="lead in" style="--i:2">Javi pregunta por voz a Noa, su asistente. Noa suma, resta y lo explica con frases cortas y cifras en euros. La última palabra nunca es suya.</p>
+</div>
+<div class="chat in" style="--i:3; width:640px; flex:none">
+<p class="burbuja yo">¿Me puedo comprar la entrada del concierto?</p>
+<div class="burbuja" style="display:flex; flex-direction:column; gap:12px">
+<p style="font-size:24px; font-weight:700; color:var(--verde)">Noa</p>
+<p>Tienes 210 €. Cuesta 45 €.</p>
+<p class="cuenta">210 € − 45 € = <span class="verde-t">165 €</span></p>
+<p style="font-weight:700">Tú decides.</p>
+</div>
+</div>
+<div class="movil in" style="--i:4"><img src="img/03-respuesta.png" alt="Noa hace la cuenta de la entrada: de 210 a 165 euros"></div>
+</div>
+<aside>Con Willo, Javi habla con Noa, su asistente de voz. Le pregunta: ¿me puedo comprar la entrada del concierto? Noa hace la cuenta: tienes 210, cuesta 45, te quedan 165. Y siempre termina igual: tú decides. Noa explica, nunca recomienda.</aside>
+</section>
+<section id="escudo" class="oscuro">
+<p class="eyebrow in">Escudo antiestafas</p>
+<div class="fila">
+<div class="col">
+<h2 class="in" style="--i:1">Avisa.<br>Nunca bloquea.</h2>
+<p class="lead in" style="--i:2">Ante un Bizum raro, Noa explica en lectura fácil por qué parece una estafa y propone esperar 10 minutos. Si Javi quiere, avisa a Ana, su hermana. Ana puede llamarle; bloquear, no.</p>
+</div>
+<div class="in" style="--i:3; display:flex; flex-direction:column; gap:16px; align-items:center">
+<div class="movil"><img src="img/08-pausa.png" alt="Pausa para pensar ante un Bizum de 300 euros a una persona nueva" style="width:280px; height:606px"></div>
+<p style="font-size:24px; font-weight:700">El móvil de Javi</p>
+</div>
+<div class="in" style="--i:4; display:flex; flex-direction:column; gap:16px; align-items:center">
+<div class="movil"><img src="img/09-ana-aviso.png" alt="Móvil de Ana: aviso de posible estafa con el botón Llamar a Javi" style="width:280px; height:606px"></div>
+<p style="font-size:24px; font-weight:700">El móvil de Ana</p>
+</div>
+</div>
+<aside>Lo que más miedo da a las familias son las estafas. Si llega un Bizum de 300 euros a alguien nuevo, Noa para y explica por qué parece un engaño: nadie del banco te pide dinero por teléfono. Propone esperar 10 minutos. Si Javi quiere, avisa a Ana. Pero el pago nunca se bloquea: apoyar, no sustituir, como dice la Ley 8/2021.</aside>
+</section>
+<section id="tecnologia" class="salvia">
+<p class="eyebrow in">Cómo está hecho</p>
+<h2 class="in" style="--i:1">La IA no hace cuentas.</h2>
+<p class="lead in" style="--i:2; max-width:1300px">Las cuentas y las reglas antiestafa están en nuestro código. La IA solo escucha y explica. Es una web app: se abre en el móvil sin tienda de apps.</p>
+<div class="tarjetas">
+<div class="tarjeta cielo in" style="--i:3"><h3>Escucha y habla</h3><p>La voz de Noa y el dictado con Scribe.</p><p class="quien">ElevenLabs</p></div>
+<div class="tarjeta verde in" style="--i:4"><h3>Hace las cuentas</h3><p>210 € − 45 € = <b>165 €</b>. Sin IA.</p><p class="quien">Nuestro backend (FastAPI)</p></div>
+<div class="tarjeta in" style="--i:5"><h3>Lo dice fácil</h3><p>Lee multas y cartas y lo explica en lectura fácil.</p><p class="quien">Claude</p></div>
+<div class="tarjeta miel in" style="--i:6"><h3>Decide</h3><p>Willo nunca compra, nunca paga, nunca bloquea.</p><p class="quien">Javi</p></div>
+</div>
+<aside>Por dentro: ElevenLabs pone la voz de Noa y la conversación. Las cuentas las hace nuestro backend, nunca el modelo: así no hay errores con el dinero. Claude lee cartas y multas y lo explica en lectura fácil, y lo medimos: una carta falsa pasa de 22 a 98 en el índice Fernández-Huerta. Y quien decide es Javi.</aside>
+</section>
+<section id="competencia">
+<p class="eyebrow in">Competencia</p>
+<h2 class="in" style="--i:1">Nadie más lo junta todo.</h2>
+<table class="in" style="--i:2; font-size:28px; color:#1E2A1B; width:100%">
+<tr><th style="width:32%"></th><th style="width:13.6%; text-align:center">CaixaBank</th><th style="width:13.6%; text-align:center">SpendAble</th><th style="width:13.6%; text-align:center">True Link</th><th style="width:13.6%; text-align:center">BBVA Blue</th><th style="width:13.6%; text-align:center; color:#3E5A34">Willo</th></tr>
+<tr><td>Se usa hablando</td><td style="text-align:center">No</td><td style="text-align:center">No</td><td style="text-align:center">No</td><td style="text-align:center">Sí</td><td style="text-align:center; color:#3E5A34">Sí</td></tr>
+<tr><td>Explica en lectura fácil</td><td style="text-align:center">En parte</td><td style="text-align:center">En parte</td><td style="text-align:center">No</td><td style="text-align:center">No</td><td style="text-align:center; color:#3E5A34">Sí</td></tr>
+<tr><td>Hace la cuenta antes de pagar</td><td style="text-align:center">No</td><td style="text-align:center">En parte</td><td style="text-align:center">No</td><td style="text-align:center">No</td><td style="text-align:center; color:#3E5A34">Sí</td></tr>
+<tr><td>Avisa de estafas sin bloquear</td><td style="text-align:center">No</td><td style="text-align:center">No</td><td style="text-align:center">Bloquea</td><td style="text-align:center">No</td><td style="text-align:center; color:#3E5A34">Sí</td></tr>
+<tr><td>Persona de apoyo con permisos</td><td style="text-align:center">Sí</td><td style="text-align:center">Sí</td><td style="text-align:center">Sí</td><td style="text-align:center">No</td><td style="text-align:center; color:#3E5A34">Sí</td></tr>
+<tr><td>Decide la persona, no el apoyo</td><td style="text-align:center">Sí</td><td style="text-align:center">En parte</td><td style="text-align:center">No</td><td style="text-align:center">Sí</td><td style="text-align:center; color:#3E5A34">Sí</td></tr>
+</table>
+<aside>Ya hay empresas trabajando en esto. CaixaBank tiene una cuenta con apoyo, SpendAble y True Link fuera de España, y BBVA Blue habla. Pero unas bloquean, otras dejan decidir al cuidador, y ninguna habla y explica a la vez. Willo es la única que lo junta todo.</aside>
+</section>
+<section id="negocio" class="verde pie">
+<p class="eyebrow in">Modelo de negocio</p>
+<h2 class="in" style="--i:1">Paga el banco, no Javi.</h2>
+<p class="lead in" style="--i:2; max-width:1400px">Willo va dentro de la app del banco, con su marca: el modo fácil. El banco cumple la ley y se lo da gratis a sus clientes.</p>
+<div class="tarjetas3">
+<div class="tarjeta in" style="--i:3"><p class="num">15.000 €</p><p>Implantación, una vez</p></div>
+<div class="tarjeta in" style="--i:4"><p class="num">1.500 €</p><p>Cuota base al mes</p></div>
+<div class="tarjeta in" style="--i:5"><p class="num">2,40 €</p><p>Al mes por usuario activo</p></div>
+</div>
+<div class="in" style="--i:6; display:flex; flex-direction:row; gap:64px; align-items:baseline">
+<p class="num" style="white-space:nowrap">18.318 €</p>
+<p>al mes con 13.816 usuarios: margen del 53 %. Mercado: 157.895 personas en España, ≈ 7 millones en Europa.</p>
+</div>
+<p class="pie-txt">Estimación del equipo, sin datos reales. Precios sin IVA. Fuentes: IMSERSO (2024), European Psychiatry (2020).</p>
+<aside>El modelo: Willo va dentro de la app del banco, con su marca. Paga el banco: 15.000 euros de implantación, 1.500 al mes y 2,40 por usuario activo. Con 13.816 usuarios, el uno de cada diez que ya apoya Plena inclusión, salen 18.318 euros al mes, un 53 % de margen. Y el mercado es toda Europa: unos 7 millones de personas.</aside>
+</section>
+<section id="camino">
+<p class="eyebrow in">Cómo llegamos</p>
+<h2 class="in" style="--i:1">Entramos por las asociaciones.</h2>
+<div class="tarjetas3" style="flex:1">
+<div class="tarjeta verde in" style="--i:2; justify-content:flex-end"><p class="eyebrow" style="color:var(--salvia)">Ahora</p><h3>Con las asociaciones</h3><p>AMÁS ya ha validado Willo. Plena inclusión agrupa unas 950 asociaciones y 150.000 personas: captar usuarios nos cuesta casi 0 €.</p></div>
+<div class="tarjeta salvia in" style="--i:3; justify-content:flex-end"><p class="eyebrow">Después</p><h3>Un piloto con un banco</h3><p>Willo dentro de su app, con su marca. Esa pantalla ya está hecha.</p></div>
+<div class="tarjeta salvia2 in" style="--i:4; justify-content:flex-end"><p class="eyebrow">Luego</p><h3>Más bancos y Europa</h3><p>La ley viene de una directiva europea: toda la UE tiene la misma obligación.</p></div>
+</div>
+<p class="in" style="--i:5; font-weight:700">Lo que buscamos: contactos en bancos y mentoría para el piloto.</p>
+<aside>Cómo llegamos: entramos por las asociaciones. AMÁS ya ha validado Willo y Plena inclusión agrupa unas 950 asociaciones, así que captar usuarios nos cuesta casi nada. Después, un piloto con un banco; la pantalla integrada ya está hecha. Y luego, toda Europa. Lo que buscamos: contactos en bancos y mentoría para ese piloto.</aside>
+</section>
+<section id="cierre" class="oscuro">
+<div class="fila">
+<div class="col">
+<p class="eyebrow in">Pruébalo</p>
+<h1 class="in" style="--i:1">Pruébalo ahora.</h1>
+<p class="lead in" style="--i:2">Escanea el código con el móvil. Es la demo de verdad, sin instalar nada.</p>
+<p class="in" style="--i:3; font-weight:700; color:var(--salvia)">willo-sfh4.onrender.com</p>
+<p class="small in" style="--i:4">Somos seis: Inés, Jiawen, He, Nolan, Xingyi y Anqi.</p>
+</div>
+<div class="qr in" style="--i:3"><img src="img/qr-willo.svg" alt="Código QR que lleva a la demo de Willo: willo-sfh4.onrender.com"></div>
+</div>
+<aside>Y lo mejor: lo podéis probar ahora. Escanead el código y hablad con Noa. Somos seis, de datos, tecnología, telecomunicación y economía. Willo: tu voluntad, tu dinero. Gracias. (Antes de presentar, abrid la demo una vez: si nadie la ha usado en un rato, tarda hasta un minuto en arrancar.)</aside>
+</section>
+</main>
+<div id="nav"><button id="ant" aria-label="Anterior">←</button><span id="pos"></span><button id="sig" aria-label="Siguiente">→</button></div>
+<script>
+const ss = [...document.querySelectorAll('#escenario > section')];
+const esc = document.getElementById('escenario');
+let i = Math.max(0, Math.min(ss.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+function ajustar() {
+  const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  esc.style.transform = `scale(${k}) translate(-50%, -50%)`;
+}
+function ir(n) {
+  i = Math.max(0, Math.min(ss.length - 1, n));
+  ss.forEach((s, j) => s.classList.toggle('activa', j === i));
+  document.getElementById('pos').textContent = `${i + 1} / ${ss.length}`;
+  history.replaceState(null, '', '#' + (i + 1));
+}
+addEventListener('resize', ajustar);
+addEventListener('hashchange', () => ir((parseInt(location.hash.slice(1)) || 1) - 1));
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); ir(i + 1); }
+  if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); ir(i - 1); }
+  if (e.key === 'Home') ir(0);
+  if (e.key === 'End') ir(ss.length - 1);
+  if (e.key === 'f') document.documentElement.requestFullscreen?.();
+});
+document.getElementById('ant').onclick = () => ir(i - 1);
+document.getElementById('sig').onclick = () => ir(i + 1);
+let x0 = null;
+addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) ir(i + (dx < 0 ? 1 : -1)); x0 = null; });
+ajustar(); ir(i);
+</script>
+</body>
+</html>
