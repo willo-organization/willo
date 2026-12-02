@@ -1,6 +1,6 @@
 # Willo · la app
 
-Parte técnica del repositorio: el backend, las pantallas de la demo y el agente de voz Noa. La web, la presentación, la marca y los documentos están en [`../proyecto`](../proyecto).
+Guía técnica de la app. El código del backend y de las pantallas de la demo está en [`../backend`](../backend) (en la raíz, donde lo busca Render); aquí están el agente de voz Noa, Docker y la configuración. La web está en [`../web`](../web) y la presentación, la marca y los documentos, en [`../proyecto`](../proyecto).
 
 ## Willo · *your will, your money*
 
@@ -42,11 +42,10 @@ Para empezar de cero: `POST /api/demo/reset` en `/docs`. Si varias personas usan
 
 ## Instalación y ejecución
 
-Desde la carpeta `app/` del repositorio. En **Windows**:
+Desde la raíz del repositorio. En **Windows**:
 
 ```bash
-cd app
-copy .env.example .env
+copy app\.env.example app\.env
 cd backend
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
@@ -56,8 +55,7 @@ python -m venv .venv
 En **Mac o Linux**:
 
 ```bash
-cd app
-cp .env.example .env
+cp app/.env.example app/.env
 cd backend
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
@@ -85,7 +83,7 @@ Para que la demo empiece siempre igual: `POST /api/demo/reset` antes de presenta
 ## Tests
 
 ```bash
-cd app/backend && python -m pytest -q
+cd backend && python -m pytest -q
 ```
 
 ## Configurar a Noa en ElevenLabs
@@ -141,20 +139,22 @@ Willo avisa, la persona decide.
 | `GET /api/personas/{id}/metas` | Metas de ahorro (perfil de menores) |
 | `POST /api/lectura_facil/comprobar` | Índice Fernández-Huerta y reglas de lectura fácil |
 
-## Estructura de app/
+## Estructura
 
 ```
-agent/            prompt y herramientas de Noa (ElevenLabs)
-backend/app/      API FastAPI
-  budget.py       cuentas de las huchas (nunca el modelo)
-  easyread.py     cifras y comprobador de lectura fácil
-  risk.py         escudo antiestafas
-  support.py      círculo de apoyo N0-N4
-  expenses.py     gastos dictados
-  report.py       informe anual en PDF
-  static/         pantallas de demo (el frontend definitivo es de P4)
-backend/data/     datos inventados de Javi y Lucía
-backend/tests/    tests
+app/agent/              prompt y herramientas de Noa (ElevenLabs)
+app/docker-compose.yml  arranque con Docker
+app/.env.example        plantilla de claves (copiar a app/.env)
+backend/app/            API FastAPI (en la raíz del repo)
+  budget.py             cuentas de las huchas (nunca el modelo)
+  easyread.py           cifras y comprobador de lectura fácil
+  risk.py               escudo antiestafas
+  support.py            círculo de apoyo N0-N4
+  expenses.py           gastos dictados
+  report.py             informe anual en PDF
+  static/               pantallas de la demo
+backend/data/           datos inventados de Javi y Lucía
+backend/tests/          tests
 ```
 
 ## Principios

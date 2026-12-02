@@ -77,7 +77,7 @@ def wordmark():
     from fontTools.pens.svgPathPen import SVGPathPen
     from fontTools.pens.transformPen import TransformPen
     from fontTools.pens.boundsPen import BoundsPen
-    fuente = AQUI.parent / "web/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2"
+    fuente = AQUI.parent.parent / "web/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2"
     f = instancer.instantiateVariableFont(TTFont(fuente), {"wght": 580, "opsz": 144, "SOFT": 30, "WONK": 0})
     upm, cmap, gs, hmtx = f["head"].unitsPerEm, f.getBestCmap(), f.getGlyphSet(), f["hmtx"]
     tracking = -0.012 * upm

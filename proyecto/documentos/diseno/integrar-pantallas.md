@@ -26,7 +26,7 @@ Figma: https://www.figma.com/design/ZXcREoHSq2OEq8h1YKHJKQ
 
 ## 3. Dónde va en el repo
 
-Las pantallas ya existen en versión simple en `app/backend/app/static/`:
+Las pantallas ya existen en versión simple en `backend/app/static/`:
 - `persona.html` → **móvil de Javi** (pantallas 1-8)
 - `apoyo.html` → **móvil de Ana** (pantallas 9-11)
 - `willo.css` → estilos. **Sustituir los colores azules actuales por los de abajo.**
@@ -174,7 +174,7 @@ Reglas de lectura fácil (obligatorias):
 
 ## 9. Pendiente (no lo inventes)
 
-- **Datos de ejemplo:** cambiar `app/backend/data/seed.json` según `proyecto/documentos/diseno/datos-ejemplo.md` (980 € al mes, 210 € para sus cosas).
+- **Datos de ejemplo:** cambiar `backend/data/seed.json` según `proyecto/documentos/diseno/datos-ejemplo.md` (980 € al mes, 210 € para sus cosas).
 - **Endpoint para leer documentos** (pantallas 5-7): todavía no existe. Lo definimos en el contrato de endpoints. Mientras, usa datos falsos fijos (la multa de 90 €).
 - Endpoints que ya existen y sirven: `GET /api/personas/{id}/presupuesto`, `GET .../metas`, `POST .../evaluar_compra`, `POST .../gastos`, `POST .../evaluar_riesgo`, `POST .../pausa`, `GET .../avisos`, `GET .../informe_anual/resumen`, `GET .../informe_anual`. Compruébalos en `backend/app/main.py`.
 
@@ -183,7 +183,7 @@ Reglas de lectura fácil (obligatorias):
 ```
 Lee proyecto/documentos/diseno/integrar-pantallas.md y proyecto/documentos/diseno/guion-demo.md, y mira las imágenes
 de proyecto/documentos/diseno/pantallas/ (01 a 11). Ignora la carpeta reserva/.
-Quiero rehacer las pantallas de la demo de Willo en app/backend/app/static/
+Quiero rehacer las pantallas de la demo de Willo en backend/app/static/
 (persona.html para Javi, apoyo.html para Ana, willo.css) siguiendo ese documento.
 
 - Construye SOLO las pantallas 1 a 11. Las R1 y R2 son de reserva: NO las hagas.

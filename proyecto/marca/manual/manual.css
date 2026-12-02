@@ -1,6 +1,6 @@
 @font-face { font-family: 'Atkinson Hyperlegible Next'; font-weight: 200 800; src: url('../fuentes/atkinson-hyperlegible-next-latin.woff2') format('woff2'); }
 @font-face { font-family: 'Atkinson Hyperlegible Mono'; font-weight: 200 800; src: url('../fuentes/atkinson-hyperlegible-mono-latin.woff2') format('woff2'); }
-@font-face { font-family: 'Fraunces'; font-weight: 100 900; src: url('../../web/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-weight: 100 900; src: url('../../../web/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2'); }
 @page { size: A4 landscape; margin: 0; }
 :root { --salvia: #6A8059; --verde: #3E5A34; --noche: #0E140D; --papel: #F5F7F0; --crema: #F4F5EF; --salvia-clara: #D3DFC8; --salvia-suave: #E4EBDC; --tinta: #1E2A1B; --gris: #4A5745; --miel: #E9A23B; --coral: #E0735A; --cielo: #9CC3E0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }

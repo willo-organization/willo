@@ -27,10 +27,11 @@ from .limites import LIMITE_APP
 from .notify import avisar
 from .store import hoy, store
 
-# Carga las claves de app/.env (o de la raíz del repo, donde estaba antes). No pisa variables que ya existan.
+# Carga las claves de app/.env o del .env de la raíz del repo. No pisa variables que ya existan.
 try:
     from dotenv import load_dotenv
-    for carpeta in Path(__file__).resolve().parents[2:4]:
+    raiz = Path(__file__).resolve().parents[2]
+    for carpeta in (raiz / "app", raiz):
         load_dotenv(carpeta / ".env")
 except ImportError:
     pass

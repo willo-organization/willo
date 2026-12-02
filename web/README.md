@@ -5,7 +5,7 @@ Web de Willo (React + Vite + Tailwind + Motion). La portada usa una animación d
 ## Arrancar
 
 ```bash
-cd proyecto/web
+cd web
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # genera dist/
@@ -18,7 +18,7 @@ Workers & Pages → Create → Pages → conectar el repo de GitHub, con estos a
 | Ajuste | Valor |
 |---|---|
 | Framework preset | Vite (o None) |
-| Root directory | `proyecto/web` |
+| Root directory | `web` |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
 
