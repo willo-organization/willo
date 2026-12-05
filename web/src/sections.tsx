@@ -942,11 +942,10 @@ export function Equipo() {
     { n: "He", r: "Informática y ADE", f: "he" },
     { n: "Nolan", r: "Empresa y tecnología", f: "nolan" },
     { n: "Xingyi", r: "Telecomunicación", f: "xingyi" },
-    { n: "Anqi", r: "Economía", f: "anqi" },
   ];
   return (
     <section id="equipo" aria-labelledby="equipo-t" className="bg-salvia py-28 lg:py-32">
-      <Wrap className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 xl:grid-cols-6">
+      <Wrap className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 xl:grid-cols-5">
         {equipo.map((p, i) => (
           <motion.figure
             key={p.n}
@@ -968,10 +967,10 @@ export function Equipo() {
       </Wrap>
       <Wrap className="mt-16 grid gap-10 lg:grid-cols-2 lg:items-end">
         <h2 id="equipo-t" className={T_XL}>
-          <Words text="Somos seis." />
+          <Words text="Somos cinco." />
         </h2>
         <Reveal>
-          <p className={LEAD}>Datos, tecnología, telecomunicación y economía: nos complementamos.</p>
+          <p className={LEAD}>Datos, tecnología, telecomunicación y empresa: nos complementamos.</p>
         </Reveal>
       </Wrap>
     </section>
